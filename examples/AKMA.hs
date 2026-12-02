@@ -21,16 +21,16 @@ Module      : AKMA
 Description : Privacy of the 5G AKMA procedure -- unlinkability of UE-AKIDs
 
 Models the Ua*-phase of AKMA and checks "Unlinkability of UE-AKIDs and AFs"
-(Def. 4 of Boureanu-Wesemeyer-Rajaona-Schneider-Treharne, EuroS&P 2025).
+(Def. 4 of Boureanu et al., IEEE EuroS&P 2025).
 
 The Ua* observable is AKMA step 1:  UE --> AF : AKID , AF_ID.
 
-The crux (paper Note 1, Sec. 5.2.4.1): in AKMA the AKID is GLOBAL -- one AKID
+The crux (Note 1, Sec. 5.2.4.1 of that paper): in AKMA the AKID is GLOBAL -- one AKID
 identifies a UE to *all* AFs -- so a UE that makes several AKMA requests presents
 the *same* AKID each time and the attacker can link those requests, tracking the
 UE.  This is structurally the Basic-Hash unlinkability failure (a fixed
-identifier reused across sessions), so we reuse Phoebe's Basic-Hash-style
-unlinkability formulae with the AKID (slot AbsKey KT) as the UE identity.
+identifier reused across sessions), so this module reuses Phoebe's
+Basic-Hash-style unlinkability formulae with the AKID (slot AbsKey KT) as the UE identity.
 
   * 'akma'  : AKID global -- akid(UE) is one key reused across the UE's requests.
      With more requests than UEs, the attacker knows (pigeonhole, in every
@@ -40,8 +40,8 @@ unlinkability formulae with the AKID (slot AbsKey KT) as the UE identity.
      collision is forced.  HOLDS.
 
 Abstractions: the trusted core and secure core<->AF channels are omitted (T10);
-the AF is the request's addressee.  We keep the model to the single identifying
-Ua* send, exactly as Basic-Hash keeps the tag's identifying emission.
+the AF is the request's addressee.  The model is kept to the single identifying
+Ua* send, as Basic-Hash keeps the tag's identifying emission.
 
 Relies on the corrected key-possession-checked `analz`.
 -}

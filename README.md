@@ -6,13 +6,16 @@ unobservability, privacy of list membership, strong secrecy) in an epistemic
 "privacy logic" and verifies them against a Dolev-Yao protocol model, for a
 bounded number of sessions.
 
-Phoebe was introduced in *"Epistemic Model Checking for Privacy"* (IEEE CSF
-2024). This README describes the tool as it stands now, including the
-Alice-and-Bob front-end, the newer case studies (Feldhofer, Hash-Lock, 5G AKMA,
-Schnorr identification, DAA signing), zero-knowledge proofs, and the
-experimental work towards a lazy Dolev-Yao engine.
+Phoebe was introduced by Rajaona et al. in *"Epistemic Model Checking for
+Privacy"* (IEEE CSF 2024), and its code is public. This repository extends that
+public tool. This README describes the extended tool: the Alice-and-Bob
+front-end, the newer case studies (Feldhofer, Hash-Lock, 5G AKMA, Schnorr
+identification, DAA signing), zero-knowledge proofs, and experimental work
+towards a lazy Dolev-Yao engine.
 
-The **latest commits to this repository are anonymous** and they are part of extending the  original Phoebe tool by anonymous researchers;  work around that  is also currently under submission at an academic venue. 
+**Anonymity.** This is an anonymised copy, prepared for a submission that is
+under review. The extension is the work of anonymous researchers; the original
+tool and the papers cited below are referred to in the third person.
 
 ## Contents
 
@@ -25,7 +28,7 @@ The **latest commits to this repository are anonymous** and they are part of ext
 - [Alice-and-Bob front-end](#alice-and-bob-front-end)
 - [Experimental: towards a lazy Dolev-Yao theory](#experimental-towards-a-lazy-dolev-yao-theory)
 - [Zero-knowledge proofs, AKMA, and a faster knowledge operator](#zero-knowledge-proofs-akma-and-a-faster-knowledge-operator)
-- [Limitations and roadmap](#limitations-and-roadmap)
+- [Limitations](#limitations)
 - [Reference](#reference)
 
 ## Repository layout
@@ -50,8 +53,8 @@ examples/            every case study: the Haskell model and, where there is one
 tests/               AnBTest.hs, LazyIntruderTest.hs, LazyEpi.hs (benchmark)
 tools/               AnBGen.hs (prints the Haskell generated from a .anb file), mktables.py
 reference-results/   outputs and times of a complete run, for comparison
-docs/                attack-traces.pdf
-legacy/              modules that are no longer part of the build
+legacy/              modules that are no longer part of the build, and
+                     attack-traces.pdf from the original release
 ```
 
 All modules keep their flat names; GHC finds them through `-isrc -iexamples`,
@@ -75,8 +78,7 @@ which the `Makefile` passes. Run everything from the repository root.
 
 ## What is new
 
-Recent additions to the tool (all preliminary work extending the CSF 2024
-release):
+Additions in this extension, relative to the public CSF 2024 release:
 
 - **An Alice-and-Bob front-end** (`src/AnB.hs`) that compiles a compact textual
   protocol notation into Phoebe's `roles` and `actions`, verified to reproduce
@@ -615,21 +617,21 @@ make reproduce                  # builds, runs all checks, options and compariso
 python3 tools/mktables.py       # summary of results/ (add reference-results to summarise the reference run)
 ```
 
-## Limitations and roadmap
+## Limitations
 
 - To set the number of sessions and the domain, the user currently edits the
-  relevant example file and reinterprets or recompiles. *(Planned: expose these
-  as command-line arguments.)*
+  relevant example file and reinterprets or recompiles. *(Possible improvement: expose
+  these as command-line arguments.)*
 - Protocol descriptions and PL formulae are written with Haskell data
   constructors. The Alice-and-Bob front-end now generates the message-flow layer
   (`roles`, `actions`) from a compact notation; a surface syntax for the PL test
   formulae is still future work.
 - Implementing a new example still requires hand-writing the per-agent
   construction (initial knowledge, frames, whitelists), following an existing
-  example such as `examples/TagReader0.hs` or `examples/BasicHash.hs`. *(Planned: automate agent
-  construction, which is regular for RFID-style protocols.)*
+  example such as `examples/TagReader0.hs` or `examples/BasicHash.hs`. *(Possible improvement: automate
+  agent construction, which is regular for RFID-style protocols.)*
 - Scalability: the current model checking is eager. The experimental section
-  above tracks the move to a lazy engine.
+  above describes first steps towards a lazy engine.
 
 ## Reference
 
