@@ -15,7 +15,7 @@ towards a lazy Dolev-Yao engine.
 
 **Anonymity.** This is an anonymised copy, prepared for a submission that is
 under review. The extension is the work of anonymous researchers; the original
-tool and its paper is attributed publically to its authors.
+tool and its paper are attributed publicly to its authors.
 
 ## Contents
 
