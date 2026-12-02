@@ -12,6 +12,8 @@ Alice-and-Bob front-end, the newer case studies (Feldhofer, Hash-Lock, 5G AKMA,
 Schnorr identification, DAA signing), zero-knowledge proofs, and the
 experimental work towards a lazy Dolev-Yao engine.
 
+The **latest commits to this repository are anonymous** and they are part of extending the  original Phoebe tool by anonymous researchers;  work around that  is also currently under submission at an academic venue. 
+
 ## Contents
 
 - [Repository layout](#repository-layout)
