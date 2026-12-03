@@ -14,7 +14,7 @@ identification, DAA signing), zero-knowledge proofs, and experimental work
 towards a lazy Dolev-Yao engine.
 
 **Anonymity.** This is an anonymised copy, prepared for a submission that is
-under review. The extension is the work of anonymous researchers; the original
+under review. This extension of the Phoebe tool is the work of anonymous researchers; the original
 tool and its paper are attributed publicly to its authors.
 
 ## Contents
@@ -633,7 +633,7 @@ python3 tools/mktables.py       # summary of results/ (add reference-results to 
 - Scalability: the current model checking is eager. The experimental section
   above describes first steps towards a lazy engine.
 
-## Reference
+## Reference to the original tool
 
 F. Rajaona, I. Boureanu, R. Ramanujam, S. Wesemeyer.
 *Epistemic Model Checking for Privacy.*
